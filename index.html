@@ -1,132 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Company Search — MCA Company Lookup</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Company Search — FileSure</title>
 <style>
-  :root{--navy:#0d2b6e;--blue:#1a5aff;--cyan:#00c8f0;--bg:#f4f8ff;--ink:#12233f;--muted:#5b6b85;--card:#fff;--line:#e2eaf6;--ok:#0a9d58;--warn:#e8a100}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  header{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;padding:44px 20px 56px;text-align:center}
-  header h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.5px}
-  header p{opacity:.85;margin-top:8px;font-size:15px}
-  .searchbar{max-width:760px;margin:-28px auto 0;padding:0 16px}
-  .searchbox{background:var(--card);border-radius:16px;box-shadow:0 12px 32px rgba(13,43,110,.16);padding:14px;display:flex;gap:10px;flex-wrap:wrap}
-  .searchbox input[type=text]{flex:1 1 260px;border:1px solid var(--line);border-radius:10px;padding:13px 14px;font-size:16px;outline:none}
-  .searchbox input:focus{border-color:var(--blue)}
-  .searchbox select{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;font-size:14px}
-  main{max-width:960px;margin:26px auto 60px;padding:0 16px}
-  .meta{color:var(--muted);font-size:14px;margin-bottom:14px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:.15s}
-  .card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(13,43,110,.12)}
-  .card h3{font-size:17px;margin-bottom:6px}
-  .badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-right:6px}
-  .b-type{background:#e8f0ff;color:var(--blue)} .b-active{background:#e5f6ee;color:var(--ok)} .b-strike{background:#fdecec;color:#c0392b}
-  .row{font-size:13.5px;color:var(--muted);margin-top:7px;line-height:1.5}
-  .row b{color:var(--ink);font-weight:600}
-  .empty{text-align:center;color:var(--muted);padding:48px 0;font-size:15px}
-  dialog{border:none;border-radius:18px;padding:0;max-width:560px;width:92vw;box-shadow:0 24px 60px rgba(0,0,0,.25)}
-  dialog::backdrop{background:rgba(9,29,74,.5)}
-  .dlg{padding:26px}
-  .dlg h2{font-size:22px;margin-bottom:4px}
-  .dlg .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
-  table{width:100%;border-collapse:collapse;font-size:14.5px}
-  td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
-  td:first-child{color:var(--muted);width:42%}
-  .check{margin-top:18px;background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-  .check h4{font-size:14px;margin-bottom:8px}
-  .check li{font-size:14px;margin:5px 0 5px 18px;color:var(--ink)}
-  .close{margin-top:20px;background:var(--blue);color:#fff;border:none;border-radius:10px;padding:12px 22px;font-size:15px;cursor:pointer;width:100%}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 40px}
-</style>
-</head>
-<body>
-<header>
-  <h1>Company Search</h1>
-  <p>Search Indian companies &amp; LLPs — CIN / LLPIN, status, incorporation date and registered office in one place.</p>
-</header>
-
-<div class="searchbar">
-  <div class="searchbox">
-    <input type="text" id="q" placeholder="Search by company name, CIN or LLPIN…" autocomplete="off">
-    <select id="type"><option value="">All types</option><option>Private Limited</option><option>LLP</option><option>Public Limited</option><option>OPC</option></select>
-    <select id="status"><option value="">All status</option><option>Active</option><option>Strike Off</option></select>
-  </div>
-</div>
-
+:root{--blue:#2563eb;--dark:#0f2040;--bg:#f6f8fc;--ink:#16233c;--muted:#64748b;--line:#e2e8f0;--ok:#059669;--bad:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:800;color:var(--dark)}.logo span{color:var(--blue)}
+.hero{max-width:1100px;margin:40px auto 0;padding:0 20px;text-align:center}
+.hero h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.5px}.hero p{color:var(--muted);margin:10px 0 24px}
+.searchbox{max-width:720px;margin:0 auto;display:flex;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(15,32,64,.08);overflow:hidden}
+.searchbox input{flex:1;border:none;padding:16px 18px;font-size:16px;outline:none}
+.layout{max-width:1100px;margin:30px auto 60px;padding:0 20px;display:grid;grid-template-columns:250px 1fr;gap:22px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}}
+aside{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;height:fit-content}
+aside h3{font-size:15px;margin-bottom:14px}.f{margin-bottom:14px}.f label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px}
+.f select,.f input{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:14px}
+.clear{width:100%;padding:10px;border:1px solid var(--line);background:#fff;border-radius:9px;cursor:pointer;font-weight:600}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.count{color:var(--muted);font-size:14.5px}.count b{color:var(--ink)}
+.toolbar select{padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:#dbeafe;color:#1e40af;padding:5px 11px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px;cursor:pointer;transition:.15s}
+.card:hover{box-shadow:0 8px 24px rgba(15,32,64,.1);transform:translateY(-1px)}
+.card h3{font-size:17px;margin-bottom:6px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-right:6px;background:#e0e7ff;color:#3730a3}
+.b-ok{background:#d1fae5;color:var(--ok)}.b-bad{background:#fee2e2;color:var(--bad)}
+.row{font-size:13.5px;color:var(--muted);margin-top:6px}.row b{color:var(--ink)}
+.state{text-align:center;color:var(--muted);padding:56px 20px;background:#fff;border:1px dashed var(--line);border-radius:16px;font-size:15px}
+.spinner{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--blue);border-radius:50%;margin:0 auto 14px;animation:s 0.8s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+dialog{border:none;border-radius:18px;padding:0;max-width:620px;width:94vw;max-height:88vh;overflow:auto}
+dialog::backdrop{background:rgba(15,32,64,.55)}.dlg{padding:26px}.dlg h2{font-size:22px;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+td:first-child{color:var(--muted);width:40%;font-weight:600}
+.close{margin-top:20px;width:100%;padding:12px;background:var(--blue);color:#fff;border:none;border-radius:10px;font-size:15px;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 36px}
+</style></head><body>
+<header><div class="logo">File<span>Sure</span></div><div style="color:var(--muted);font-size:14px">Company Search</div></header>
+<section class="hero"><h1>Search Companies in India</h1><p>Search by company name, CIN or status — powered by the FileSure careers API.</p>
+<div class="searchbox"><input id="q" type="text" placeholder="Search companies… e.g. Tata" autocomplete="off" autofocus></div></section>
+<div class="layout">
+<aside><h3>Filters</h3>
+<div class="f"><label>Status</label><select id="fStatus"><option value="">All</option></select></div>
+<div class="f"><label>State</label><select id="fState"><option value="">All</option></select></div>
+<div class="f"><label>Business activity</label><select id="fActivity"><option value="">All</option></select></div>
+<div class="f"><label>Incorporation year</label><select id="fYear"><option value="">All</option></select></div>
+<div class="f"><label>Company type</label><select id="fType"><option value="">All</option></select></div>
+<div class="f"><label>Paid-up capital</label><select id="fCapital"><option value="">All</option>
+<option value="0-100000">Up to ₹1 lakh</option><option value="100000-1000000">₹1–10 lakh</option>
+<option value="1000000-10000000">₹10 lakh–1 crore</option><option value="10000000-">Above ₹1 crore</option></select></div>
+<button class="clear" id="clear">Clear all filters</button></aside>
 <main>
-  <div class="meta" id="meta"></div>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" hidden>No company matches that search. Try a shorter name or check the CIN / LLPIN.</div>
-</main>
-
+<div class="toolbar"><div class="count" id="count"></div>
+<select id="sort"><option value="">Sort: Relevance</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option>
+<option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
+<div class="chips" id="chips"></div>
+<div id="results"></div>
+</main></div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
-
-<footer>Demo dataset for the FileSure AI Builder project. In production this reads from the MCA master data / a company-data API; records shown here are sample data.</footer>
-
+<footer>Built for the FileSure AI Builder internship project · Data: filesure.in/api/careers/companies</footer>
 <script>
-// Sample dataset — swap this array with an API call (e.g. MCA master data) in production.
-const COMPANIES = [
- {name:"Klinixy LLP", id:"ADD-1277", idLabel:"LLPIN", type:"LLP", status:"Active", incorporated:"09 Oct 2026", roc:"RoC Uttarakhand", office:"Rijan Educational Society, Shishambada, Singniwala, Sherpur, Vikasnagar, Dehradun, Uttarakhand 248197", activity:"Healthcare technology — hyperlocal medicine quick commerce", capital:"₹10,000 contribution"},
- {name:"Zomato Limited", id:"U93030DL2010PLC198141", idLabel:"CIN", type:"Public Limited", status:"Active", incorporated:"18 Jan 2010", roc:"RoC Delhi", office:"Ground Floor, 12A, 94 Meghdoot, Nehru Place, New Delhi 110019", activity:"Food delivery and quick commerce", capital:"—"},
- {name:"Flipkart Internet Private Limited", id:"U51109KA2011PTC060610", idLabel:"CIN", type:"Private Limited", status:"Active", incorporated:"12 Sep 2011", roc:"RoC Bengaluru", office:"Buildings Alyssa, Begonia & Clover, Embassy Tech Village, Bengaluru 560103", activity:"E-commerce marketplace", capital:"—"},
- {name:"Razorpay Software Private Limited", id:"U72200KA2013PTC097389", idLabel:"CIN", type:"Private Limited", status:"Active", incorporated:"15 Dec 2013", roc:"RoC Bengaluru", office:"SJR Cyber, Laskar Hosur Road, Bengaluru 560030", activity:"Payment gateway services", capital:"—"},
- {name:"Freshworks Technologies Private Limited", id:"U72900TN2010PTC078087", idLabel:"CIN", type:"Private Limited", status:"Active", incorporated:"13 Oct 2010", roc:"RoC Chennai", office:"Global Infocity Park, Perungudi, Chennai 600096", activity:"SaaS customer-engagement software", capital:"—"},
- {name:"Sample Traders OPC Private Limited", id:"U51909UP2020OPC135001", idLabel:"CIN", type:"OPC", status:"Strike Off", incorporated:"04 Jun 2020", roc:"RoC Kanpur", office:"Hazratganj, Lucknow, Uttar Pradesh 226001", activity:"Wholesale trade (sample record)", capital:"₹1,00,000"},
- {name:"Dehradun Agro LLP", id:"AAB-4521", idLabel:"LLPIN", type:"LLP", status:"Active", incorporated:"22 Feb 2019", roc:"RoC Uttarakhand", office:"Rajpur Road, Dehradun, Uttarakhand 248001", activity:"Agri-inputs distribution (sample record)", capital:"₹5,00,000 contribution"},
- {name:"Infosys Limited", id:"L85110KA1981PLC013115", idLabel:"CIN", type:"Public Limited", status:"Active", incorporated:"02 Jul 1981", roc:"RoC Bengaluru", office:"Electronics City, Hosur Road, Bengaluru 560100", activity:"IT services and consulting", capital:"—"}
-];
-
-const q=document.getElementById('q'), typeSel=document.getElementById('type'), statusSel=document.getElementById('status');
-const grid=document.getElementById('grid'), meta=document.getElementById('meta'), empty=document.getElementById('empty');
-const dlg=document.getElementById('dlg'), dlgBody=document.getElementById('dlgBody');
-
-function badge(c){return `<span class="badge b-type">${c.type}</span><span class="badge ${c.status==='Active'?'b-active':'b-strike'}">${c.status}</span>`}
-
+const API='https://filesure.in/api/careers/companies';
+const $=id=>document.getElementById(id);
+let all=[],timer=null,seq=0;
+// flexible field access — API field names vary
+const pick=(o,keys)=>{for(const k of keys){if(o&&o[k]!=null&&o[k]!=='')return o[k]}return ''};
+const nameOf=c=>pick(c,['name','company_name','companyName','legal_name','title']);
+const cinOf=c=>pick(c,['cin','CIN','llpin','id','registration_number']);
+const statusOf=c=>pick(c,['status','company_status','active_status']);
+const stateOf=c=>pick(c,['state','registered_state','roc_state','address_state']);
+const dateOf=c=>pick(c,['incorporation_date','date_of_incorporation','incorporated_on','registration_date','incorporated']);
+const industryOf=c=>pick(c,['industry','business_activity','activity','sector','nic_description','principal_business_activity']);
+const typeOf=c=>pick(c,['company_type','type','class','category','company_class']);
+const capitalOf=c=>{const v=pick(c,['paid_up_capital','paidup_capital','paidUpCapital','capital','authorised_capital']);return typeof v==='number'?v:parseFloat(String(v).replace(/[^0-9.]/g,''))||null};
+const yearOf=c=>{const d=String(dateOf(c));const m=d.match(/(19|20)\d{2}/);return m?m[0]:''};
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function state(html){$('results').innerHTML='<div class="state">'+html+'</div>'}
+async function search(q){
+  const my=++seq;
+  state('<div class="spinner"></div>Searching companies…');$('count').textContent='';
+  try{
+    const r=await fetch(API+'?q='+encodeURIComponent(q));
+    if(!r.ok)throw new Error('API returned '+r.status);
+    const data=await r.json();
+    if(my!==seq)return;
+    all=Array.isArray(data)?data:(data.companies||data.results||data.data||data.items||[]);
+    buildFilters();render();
+  }catch(e){if(my===seq){state('⚠️ Could not load companies. '+esc(e.message)+'<br><br>Please check your connection and try again.');$('count').textContent=''}}
+}
+function fill(id,vals){const el=$(id),cur=el.value;el.innerHTML='<option value="">All</option>'+[...new Set(vals.filter(Boolean))].sort().map(v=>'<option>'+esc(v)+'</option>').join('');el.value=cur}
+function buildFilters(){
+  fill('fStatus',all.map(statusOf));fill('fState',all.map(stateOf));fill('fActivity',all.map(industryOf));
+  fill('fYear',all.map(yearOf));fill('fType',all.map(typeOf));
+}
+function filtered(){
+  let list=all.filter(c=>
+    (!$('fStatus').value||statusOf(c)===$('fStatus').value)&&
+    (!$('fState').value||stateOf(c)===$('fState').value)&&
+    (!$('fActivity').value||industryOf(c)===$('fActivity').value)&&
+    (!$('fYear').value||yearOf(c)===$('fYear').value)&&
+    (!$('fType').value||typeOf(c)===$('fType').value)&&
+    capitalOk(c));
+  const s=$('sort').value;
+  if(s==='az')list.sort((a,b)=>nameOf(a).localeCompare(nameOf(b)));
+  if(s==='za')list.sort((a,b)=>nameOf(b).localeCompare(nameOf(a)));
+  if(s==='new')list.sort((a,b)=>String(dateOf(b)).localeCompare(String(dateOf(a))));
+  if(s==='old')list.sort((a,b)=>String(dateOf(a)).localeCompare(String(dateOf(b))));
+  return list;
+}
+function capitalOk(c){const v=$('fCapital').value;if(!v)return true;const cap=capitalOf(c);if(cap==null)return false;
+  const[lo,hi]=v.split('-');return cap>=+lo&&(hi===''||cap<+hi)}
+function chips(){
+  const map={fStatus:'Status',fState:'State',fActivity:'Activity',fYear:'Year',fType:'Type',fCapital:'Capital'};
+  $('chips').innerHTML=Object.keys(map).filter(id=>$(id).value).map(id=>{
+    const label=id==='fCapital'?$(id).selectedOptions[0].text:$(id).value;
+    return '<span class="chip" onclick="clearOne(\''+id+'\')">'+map[id]+': '+esc(label)+' ✕</span>'}).join('');
+}
+function clearOne(id){$(id).value='';render()}
 function render(){
-  const term=q.value.trim().toLowerCase();
-  const list=COMPANIES.filter(c=>
-    (!term || c.name.toLowerCase().includes(term) || c.id.toLowerCase().includes(term)) &&
-    (!typeSel.value || c.type===typeSel.value) &&
-    (!statusSel.value || c.status===statusSel.value));
-  meta.textContent = list.length + (list.length===1?' company':' companies') + ' found';
-  empty.hidden = list.length>0;
-  grid.innerHTML=list.map(c=>`
-    <article class="card" onclick="openCompany('${c.id}')">
-      <h3>${c.name}</h3>${badge(c)}
-      <div class="row"><b>${c.idLabel}:</b> ${c.id}</div>
-      <div class="row"><b>Incorporated:</b> ${c.incorporated} · ${c.roc}</div>
-      <div class="row">${c.activity}</div>
-    </article>`).join('');
+  chips();
+  const list=filtered();
+  $('count').innerHTML='<b>'+list.length+'</b> '+(list.length===1?'company':'companies')+' found'+(all.length!==list.length?' (of '+all.length+' results)':'');
+  if(!list.length){state('No companies match your search and filters.<br>Try a shorter name or clear the filters.');return}
+  $('results').innerHTML=list.map((c,i)=>{
+    const st=String(statusOf(c));
+    return '<article class="card" onclick="openDetail('+all.indexOf(c)+')"><h3>'+esc(nameOf(c)||'Unnamed company')+'</h3>'+
+    (st?'<span class="badge '+(st.toLowerCase().includes('active')?'b-ok':'b-bad')+'">'+esc(st)+'</span>':'')+
+    (typeOf(c)?'<span class="badge">'+esc(typeOf(c))+'</span>':'')+
+    (cinOf(c)?'<div class="row"><b>CIN:</b> '+esc(cinOf(c))+'</div>':'')+
+    (stateOf(c)?'<div class="row"><b>State:</b> '+esc(stateOf(c))+'</div>':'')+
+    (dateOf(c)?'<div class="row"><b>Incorporated:</b> '+esc(dateOf(c))+'</div>':'')+
+    (industryOf(c)?'<div class="row"><b>Industry:</b> '+esc(industryOf(c))+'</div>':'')+'</article>'}).join('');
 }
-
-function openCompany(id){
-  const c=COMPANIES.find(x=>x.id===id); if(!c) return;
-  const filings = c.type==='LLP'
-    ? ['Form 11 — Annual return of LLP','Form 8 — Statement of account & solvency','ITR-5 — Income tax return']
-    : ['AOC-4 — Financial statements','MGT-7 / MGT-7A — Annual return','DIR-3 KYC — Director KYC','ITR-6 — Income tax return'];
-  dlgBody.innerHTML=`
-    <h2>${c.name}</h2><div class="sub">${badge(c)}</div>
-    <table>
-      <tr><td>${c.idLabel}</td><td><b>${c.id}</b></td></tr>
-      <tr><td>Company type</td><td>${c.type}</td></tr>
-      <tr><td>Status</td><td>${c.status}</td></tr>
-      <tr><td>Date of incorporation</td><td>${c.incorporated}</td></tr>
-      <tr><td>Registrar of Companies</td><td>${c.roc}</td></tr>
-      <tr><td>Registered office</td><td>${c.office}</td></tr>
-      <tr><td>Capital / contribution</td><td>${c.capital}</td></tr>
-      <tr><td>Business activity</td><td>${c.activity}</td></tr>
-    </table>
-    <div class="check"><h4>Annual compliance checklist (${c.type})</h4>
-      <ul>${filings.map(f=>`<li>${f}</li>`).join('')}</ul></div>
-    <button class="close" onclick="document.getElementById('dlg').close()">Close</button>`;
-  dlg.showModal();
+function openDetail(i){
+  const c=all[i];if(!c)return;
+  const rows=Object.entries(c).filter(([,v])=>v!=null&&v!=='').map(([k,v])=>{
+    const label=k.replace(/_/g,' ').replace(/\b\w/g,m=>m.toUpperCase());
+    const val=typeof v==='object'?JSON.stringify(v,null,1):v;
+    return '<tr><td>'+esc(label)+'</td><td>'+esc(val)+'</td></tr>'}).join('');
+  $('dlgBody').innerHTML='<h2>'+esc(nameOf(c)||'Company details')+'</h2><div style="color:var(--muted)">'+esc(cinOf(c))+'</div><table>'+rows+'</table><button class="close" onclick="document.getElementById(\'dlg\').close()">Close</button>';
+  $('dlg').showModal();
 }
-
-[q,typeSel,statusSel].forEach(el=>el.addEventListener('input',render));
-render();
-</script>
-</body>
-</html>
+$('q').addEventListener('input',e=>{clearTimeout(timer);timer=setTimeout(()=>search(e.target.value.trim()),300)});
+['fStatus','fState','fActivity','fYear','fType','fCapital','sort'].forEach(id=>$(id).addEventListener('change',render));
+$('clear').onclick=()=>{['fStatus','fState','fActivity','fYear','fType','fCapital'].forEach(id=>$(id).value='');render()};
+search('tata');
+</script></body></html>
